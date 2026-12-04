@@ -1,18 +1,26 @@
-class produtoController {
+import ProdutoModel from "../models/produtoModel.js"
+
+class ProdutoController {
     
-    static criarProduto(req, res) {
-    let produto = req.body
-    //res.send()
+    static criar(req, res) {
+        let produto = new ProdutoModel(req.body)
+        produto.criar()
+            .then(resultado => { 
+                console.log(resultado)
 
-    res.status(201).json({
-        "status": "Criado",
-        "codigo": 201,
-        "mensagem": `O produto foi criado! Nome: ${produto.nome}, Valor: ${produto.preco}`
+                res.status(201).json({
+                    "status": "Criado",
+                    "codigo": 201,
+                    "produto": produto
+                })
+            })
+            
+            .catch()
 
-    })
+        
     }
 
-    static alterarProduto(req, res) {
+    static alterar(req, res) {
     let id = req.params.id
      res.status(200).json({
         "status": "Alterado",
@@ -21,6 +29,29 @@ class produtoController {
 
     })
     }
+
+    static apagar(req, res)  {
+    let id = req.params.id
+    res.status(200).json({
+        "status": "Deletado",
+        "codigo": 200,
+        "mensagem": `O produto ${id} foi removido`
+
+    })
+    }
+
+    static listar(req, res) {
+    let produto = req.body
+    //res.send()
+
+    res.status(200).json({
+        "status": "OK",
+        "codigo": 200,
+        "mensagem": `Listas de produtos`,
+        "produtos": []
+
+    })
+    }
 }
 
-export default produtoController
+export default ProdutoController

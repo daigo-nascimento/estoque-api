@@ -1,12 +1,17 @@
 $kind: http-request
 name: Welcome
-method: GET
-url: '{{baseUrl}}/'
+method: POST
+url: "{{baseUrl}}/api/produtos?2=10"
+queryParams:
+  - key: "2"
+    value: "10"
+    disabled: false
+    description: carro
 order: 1000
 scripts:
   - type: afterResponse
-    language: text/javascript
     code: |-
-      pm.test("Status 200 OK", function () {
-          pm.response.to.have.status(200);
+      pm.test("Status 404 Not Found", function () {
+          pm.response.to.have.status(404);
       });
+    language: text/javascript
