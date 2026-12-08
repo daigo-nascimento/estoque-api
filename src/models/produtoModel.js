@@ -23,7 +23,14 @@ class ProdutoModel{
 
     alterar(){}
     apagar(){}
-    listar(){}
+    listar(){
+        return db("produtos").select("id", "nome", "preco") 
+            .then((produtos) => {
+                return produtos
+            })
+            .catch (err => console.log(err))
+    }
+
     selecionar(){}
 }
 
