@@ -2,8 +2,10 @@ import db from '../database/database.js'
 class ProdutoModel{
 
     constructor({
-        id, preco, nome
-    }){
+        id, 
+        preco, 
+        nome
+    } = {}){
         this.id = id 
         this.preco = preco
         this.nome = nome
@@ -15,8 +17,6 @@ class ProdutoModel{
             preco: this.preco
         }).then((result) => {
             this.id = result[0]
-        }).catch((err) => {
-            console.log(err)
         })
     }
 
@@ -25,13 +25,7 @@ class ProdutoModel{
     apagar(){}
     listar(){
         return db("produtos").select("id", "nome", "preco") 
-            .then((produtos) => {
-                return produtos
-            })
-            .catch (err => console.log(err))
-    }
-
-    selecionar(){}
+    }      
 }
 
 export default ProdutoModel
